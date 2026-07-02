@@ -115,6 +115,8 @@
         <a href="tel:+15635516243" class="btn btn--gold">Call to Order</a>
       </div>
 
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Language / Idioma" title="English / Español"><span data-l="en">EN</span><span data-l="es">ES</span></button>
+
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
         <span></span><span></span><span></span>
       </button>
@@ -144,7 +146,7 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
       <div class="hero__media" aria-hidden="true">
-        <img src="assets/birria-tacos.jpg" alt="" class="hero__img" id="heroImg" decoding="async" width="1159" height="1456" />
+        <img src="assets/birria-tacos.jpg" alt="" class="hero__img" id="heroImg" decoding="async" fetchpriority="high" width="1159" height="1456" />
         <div class="hero__scrim"></div>
       </div>
 
@@ -173,7 +175,7 @@
       <div class="story__grid">
         <div class="story__text">
           <p class="kicker" data-reveal>Made From Scratch</p>
-          <h2 class="story__head" data-reveal>
+          <h2 class="story__head" data-reveal data-i18n="0">
             Traditional Mexican cuisine —<br /><em>but with a twist.</em>
           </h2>
           <p data-reveal>
@@ -222,7 +224,7 @@
     <section class="sig" id="signatures">
       <div class="sig__intro">
         <p class="kicker" data-reveal>The Signatures</p>
-        <h2 class="section-head" data-reveal>Dishes worth<br />the drive.</h2>
+        <h2 class="section-head" data-reveal data-i18n="1">Dishes worth<br />the drive.</h2>
       </div>
 
       <!-- Row 1 -->
@@ -344,7 +346,7 @@
             </div>
           </div>
         </div>
-        <p class="menu__legend"><em class="m-tag">v</em> vegetarian option &nbsp;·&nbsp; Veggie tacos &amp; keto options available &nbsp;·&nbsp; Ask your server</p>
+        <p class="menu__legend" data-i18n="2"><em class="m-tag">v</em> vegetarian option &nbsp;·&nbsp; Veggie tacos &amp; keto options available &nbsp;·&nbsp; Ask your server</p>
       </div>
 
       <!-- SEAFOOD & BIRRIA -->
@@ -378,7 +380,7 @@
         <div class="menu__cols">
           <div class="menu__group">
             <h3 class="menu__group-title">Margaritas <span class="menu__by">7 flavors · rocks or frozen</span></h3>
-            <p class="m-item__desc m-item__desc--free">Fresh lime, Jose Cuervo &amp; our own recipe — <strong>strawberry, raspberry, mango, pineapple, tamarind, spicy, peach</strong>.</p>
+            <p class="m-item__desc m-item__desc--free" data-i18n="3">Fresh lime, Jose Cuervo &amp; our own recipe — <strong>strawberry, raspberry, mango, pineapple, tamarind, spicy, peach</strong>.</p>
             <div class="m-item m-item--bar"><div class="m-item__head"><span class="m-item__name">Regular <span class="m-qty">12 oz</span></span><span class="m-leader"></span><span class="m-item__price">8</span></div></div>
             <div class="m-item m-item--bar"><div class="m-item__head"><span class="m-item__name">Large <span class="m-qty">24 oz</span></span><span class="m-leader"></span><span class="m-item__price">12</span></div></div>
             <div class="m-item m-item--bar"><div class="m-item__head"><span class="m-item__name">Tower <span class="m-qty">72 oz</span></span><span class="m-leader"></span><span class="m-item__price">27</span></div></div>
@@ -523,7 +525,7 @@
       <div class="visit__grid">
         <div class="visit__info">
           <p class="kicker" data-reveal>Visit Us</p>
-          <h2 class="section-head" data-reveal>Pull up a seat<br />at the cantina.</h2>
+          <h2 class="section-head" data-reveal data-i18n="4">Pull up a seat<br />at the cantina.</h2>
 
           <div class="visit__block" data-reveal>
             <h3>Address</h3>
@@ -572,8 +574,8 @@
   <footer class="footer">
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="assets/logo.jpg" alt="El Centenario Mexican Cantina & Seafood" class="footer__logo" width="64" height="64" loading="lazy" />
-        <p class="footer__tag">Authentic Mexican cuisine — with a twist.<br />Seafood &amp; tequila cantina in Bettendorf, Iowa.</p>
+        <img src="assets/logo.jpg" alt="El Centenario Mexican Cantina & Seafood" class="footer__logo" width="64" height="64" loading="lazy" decoding="async" />
+        <p class="footer__tag" data-i18n="5">Authentic Mexican cuisine — with a twist.<br />Seafood &amp; tequila cantina in Bettendorf, Iowa.</p>
       </div>
 
       <div class="footer__col">
@@ -622,5 +624,96 @@
 
   <!-- Visibility failsafe -->
   <script>setTimeout(function(){document.querySelectorAll(".reveal,[data-reveal]").forEach(function(e){e.classList.add("is-visible")});document.querySelectorAll("[data-hero-line],.hero__line,.hero__title .line>span").forEach(function(e){e.style.opacity="1";e.style.transform="none";e.style.visibility="visible"})},2200);</script>
+
+  <!-- ===== EN/ES language toggle ===== -->
+  <style id="i18n-style">
+    .lang-toggle{display:inline-flex;align-items:center;border:1.4px solid currentColor;border-radius:999px;overflow:hidden;background:transparent;cursor:pointer;padding:0;margin:0 .55rem 0 0;font-family:inherit;vertical-align:middle;opacity:.82;-webkit-tap-highlight-color:transparent;flex:0 0 auto}
+    .lang-toggle:hover{opacity:1}
+    .lang-toggle span{display:block;padding:.36em .56em;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:currentColor;line-height:1;transition:background .15s,color .15s}
+    .lang-toggle span.on{background:#d42d37;color:#fff}
+    @media(max-width:600px){ .lang-toggle{margin-right:.5rem} .lang-toggle span{padding:.34em .48em;font-size:.66rem} }
+    html[lang="es"] .hours tr.is-now td::after{ content:" \00b7  Abierto ahora" !important; }
+  </style>
+  <script id="i18n-script">
+
+  (function(){
+    var TEXT = {"Story": "Nuestra Historia", "Signatures": "Especialidades", "Menu": "Menú", "Gallery": "Galería", "Visit": "Visítanos", "Call to Order": "Llama para Ordenar", "Order Online": "Ordena en línea", "Call (563) 551-6243": "Llama al (563) 551-6243", "Bettendorf · Iowa · Est. tradition": "Bettendorf · Iowa · Tradición establecida", "Mexican Cantina &amp; Seafood": "Cantina Mexicana y Mariscos", "Authentic Mexican cuisine — with a twist. Seafood off the plancha, birria with its own consomé, and a tequila cantina that turns dinner into an event.": "Auténtica cocina mexicana — con un toque diferente. Mariscos a la plancha, birria con su propio consomé y una cantina de tequila que convierte la cena en todo un evento.", "Explore the Menu": "Explora el Menú", "Scroll": "Desliza", "Made From Scratch": "Hecho Desde Cero", "We cook everything from scratch — and you can taste the difference. El Centenario takes the traditions of authentic Mexican cooking and pushes them further, with a menu built around bold, border-inspired flavors you won't find anywhere else in the": "Cocinamos todo desde cero — y la diferencia se nota. El Centenario toma las tradiciones de la auténtica cocina mexicana y las lleva más allá, con un menú de sabores audaces inspirados en la frontera que no encontrarás en ningún otro lugar de las", "Think birria slow-braised until it falls apart, crispy breaded fish tacos piled with cabbage and chipotle crema, grilled octopus with mozzarella and pickled onion, and cochinita pibil with real habanero heat — every dish made in-house on handmade corn tortillas. Pair it with a fresh-fruit margarita, a flight from our 40+ tequila collection, or a round of signature shots, and dinner becomes the kind of night you talk about later.": "Imagina birria cocida a fuego lento hasta deshacerse, tacos crujientes de pescado empanizado con col y crema de chipotle, pulpo a la parrilla con mozzarella y cebolla encurtida, y cochinita pibil con el picor de un habanero de verdad — cada platillo hecho en casa sobre tortillas de maíz hechas a mano. Acompáñalo con una margarita de fruta fresca, un flight de nuestra colección de 40+ tequilas o una ronda de shots de la casa, y la cena se convierte en esa noche de la que sigues hablando después.", "Meet the signatures &rarr;": "Conoce las especialidades →", "Birria, slow-braised until it falls apart": "Birria, cocida a fuego lento hasta deshacerse", "Tequilas on the wall": "Tequilas en la pared", "Signature shots": "Shots de la casa", "Margarita flavors": "Sabores de margarita", "Made from scratch": "Hecho desde cero", "The Signatures": "Las Especialidades", "Slow-braised birria and melted mozzarella folded into crisp, griddled tacos — served with a deep, rich consomé for dipping. The dish that put us on the map.": "Birria cocida a fuego lento y mozzarella derretida en tacos dorados y crujientes a la plancha — servidos con un consomé profundo y sustancioso para remojar. El platillo que nos puso en el mapa.", "On the menu &rarr;": "En el menú →", "Fresh lime, Jose Cuervo and our own recipe in seven flavors — strawberry, mango, pineapple, tamarind, spicy and more. On the rocks, frozen, or built into a 72oz tower.": "Limón fresco, Jose Cuervo y nuestra propia receta en siete sabores — fresa, mango, piña, tamarindo, picosita y más. En las rocas, frozen o servida en una torre de 72 oz.", "See the cantina &rarr;": "Mira la cantina →", "Over 45 signature shots across Powerful, Energizing, Exotics, On Fire, Bailey's and Tropicals — plus whale-shot flights for the table. Fire shots that light up the night.": "Más de 45 shots de la casa entre Poderosos, Energizantes, Exóticos, En Llamas, Bailey's y Tropicales — además de flights de whale shots para la mesa. Shots en llamas que encienden la noche.", "Large flour tortillas with caramelized onion, guacamole and mozzarella — wrapped in a crisp mozzarella shell, served sizzling on cast iron. Try the Cali with steak and fries.": "Tortillas de harina grandes con cebolla caramelizada, guacamole y mozzarella — envueltas en una costra crujiente de mozzarella, servidas chisporroteando sobre hierro fundido. Prueba el Cali con carne asada y papas fritas.", "Real Prices · No Guesswork": "Precios Reales · Sin Sorpresas", "The Menu": "El Menú", "Everything made in-house on handmade corn tortillas. Tacos are served in orders of three. A full bar, margarita and tequila program lives in the Cantina tab.": "Todo hecho en casa sobre tortillas de maíz hechas a mano. Los tacos se sirven en órdenes de tres. El bar completo, con margaritas y tequilas, vive en la pestaña Cantina.", "Kitchen": "Cocina", "Seafood &amp; Birria": "Mariscos y Birria", "Appetizers": "Entradas", "Spicy choriqueso 13 · Queso 9 · Salsa &amp; chips 4": "Choriqueso picante 13 · Queso 9 · Salsa y totopos 4", "6 fried tortilla bowls, guacamole, steak, cilantro. Upgrade to shrimp +2": "6 canastitas de tortilla frita, guacamole, carne asada, cilantro. Cámbialo a camarón +2", "Chicken/steak, nacho cheese, pico, crema, jalapeños, guacamole · double size 16": "Pollo/carne asada, queso para nachos, pico, crema, jalapeños, guacamole · tamaño doble 16", "Nachos, guacamole, choriqueso, guacamole bites": "Nachos, guacamole, choriqueso, bocaditos de guacamole", "order of 3 · 15": "orden de 3 · 15", "Asada, al pastor, chorizo, lengua, suadero, carnitas, cachete or Azteca — corn tortilla, onion + cilantro": "Asada, al pastor, chorizo, lengua, suadero, carnitas, cachete o Azteca — tortilla de maíz, cebolla + cilantro", "Marinated pork, pickled red onion + habanero": "Cerdo marinado, cebolla morada encurtida + habanero", "Chicken/steak, bell peppers, caramelized onion, cilantro": "Pollo/carne asada, pimientos, cebolla caramelizada, cilantro", "Lettuce, tomato, cheese": "Lechuga, jitomate, queso", "flour tortilla · mozzarella": "tortilla de harina · mozzarella", "Caramelized onion, guacamole, mozzarella · bacon or mozzarella wrap +3": "Cebolla caramelizada, guacamole, mozzarella · tocino o envoltura de mozzarella +3", "Steak + fries": "Carne asada + papas fritas", "Steak + shrimp": "Carne asada + camarón", "Bell peppers, onion · add shrimp 4": "Pimientos, cebolla · agrega camarón 4", "Specialties": "Especialidades", "Chicken/steak/carnitas, onion, cilantro": "Pollo/carne asada/carnitas, cebolla, cilantro", "Chicken/steak/carnitas, lettuce, tomato, cheese, guac": "Pollo/carne asada/carnitas, lechuga, jitomate, queso, guacamole", "Steak, pastor, chorizo, mozzarella, lettuce, pico, guac": "Carne asada, pastor, chorizo, mozzarella, lechuga, pico, guacamole", "Mozzarella, pineapple, onion, cilantro": "Mozzarella, piña, cebolla, cilantro", "El Centenario Bowls": "Bowls El Centenario", "skillet potatoes + mozzarella · 16": "papas al sartén + mozzarella · 16", "Grilled shrimp, onions, bell pepper": "Camarón a la parrilla, cebolla, pimiento", "Al pastor, ham, pineapple": "Al pastor, jamón, piña", "Steak, ham, mushroom, corn": "Carne asada, jamón, champiñones, elote", "Steak, poblano pepper": "Carne asada, chile poblano", "Steak, chorizo, tomato, onion, jalapeño": "Carne asada, chorizo, jitomate, cebolla, jalapeño", "Zucchini, mushroom, corn": "Calabacita, champiñones, elote", "Seafood Delights": "Delicias del Mar", "Fish or shrimp, pico, cabbage, crema, chipotle": "Pescado o camarón, pico, col, crema, chipotle", "Tilapia, mahi-mahi or tuna — pico, cabbage, crema, chipotle": "Tilapia, mahi-mahi o atún — pico, col, crema, chipotle", "Shrimp, bell peppers, caramelized onion, melted mozzarella, chipotle": "Camarón, pimientos, cebolla caramelizada, mozzarella derretida, chipotle", "Mahi-mahi or tuna, tropical pico — pico + pineapple + jalapeño": "Mahi-mahi o atún, pico tropical — pico + piña + jalapeño", "Grilled octopus, mozzarella, cali peppers, pickled onion — sweet &amp; spicy": "Pulpo a la parrilla, mozzarella, chiles cali, cebolla encurtida — dulce y picosito", "Skirt steak, shrimp, mozzarella, guacamole": "Arrachera, camarón, mozzarella, guacamole", "Birria Bonanza": "Bonanza de Birria", "onion · cilantro · consomé": "cebolla · cilantro · consomé", "Birria, mozzarella, consomé to dip": "Birria, mozzarella, consomé para remojar", "Flour tortilla, birria, mozzarella": "Tortilla de harina, birria, mozzarella", "Birria, broth · upgrade to birria ramen +1": "Birria, caldo · cámbialo a ramen de birria +1", "The whole table's centerpiece": "La pieza central de toda la mesa", "Fresh seafood off the plancha — shrimp, octopus &amp; mahi-mahi · Tacos served in orders of three": "Mariscos frescos a la plancha — camarón, pulpo y mahi-mahi · Los tacos se sirven en órdenes de tres", "7 flavors · rocks or frozen": "7 sabores · en las rocas o frozen", "Large": "Grande", "Tower": "Torre", "Mega Tower": "Mega Torre", "Add Coronita": "Agrega una Coronita", "Makes it a beer-margarita": "La convierte en margarita con cerveza", "Margarita Night": "Noche de Margaritas", "4 flavors on the rocks, 8 oz each": "4 sabores en las rocas, 8 oz cada una", "Shots &amp; Tequila": "Shots y Tequila", "45+ shots · 40+ bottles": "45+ shots · 40+ botellas", "Signature Shots": "Shots de la Casa", "Powerful · Energizing · Exotics · On Fire · Bailey's · Tropicals": "Poderosos · Energizantes · Exóticos · En Llamas · Bailey's · Tropicales", "Whale Shot Flights": "Flights de Whale Shots", "Flights of 5 · $5 per shot individually": "Flights de 5 · $5 por shot individual", "Tequila Wall": "Pared de Tequilas", "Hornitos to Clase Azul Gold, Casa Dragones, Don Julio Primavera": "De Hornitos a Clase Azul Gold, Casa Dragones, Don Julio Primavera", "House &amp; Classic Cocktails": "Cocteles de la Casa y Clásicos", "Cantina Classics": "Clásicos de la Cantina", "Michelada, Mangonada, Paloma, Vampiro, Cantarito, Mojito, Sangria, Old Fashioned, Long Island &amp; more": "Michelada, Mangonada, Paloma, Vampiro, Cantarito, Mojito, Sangría, Old Fashioned, Long Island y más", "Please drink responsibly · Must be 21+ to be served alcohol": "Bebe con responsabilidad · Solo se sirve alcohol a mayores de 21", "Inside the Cantina": "Dentro de la Cantina", "A night out, in pictures.": "Una noche de fiesta, en fotos.", "Fresh Seafood": "Mariscos Frescos", "Shrimp, octopus &amp; mahi-mahi off the plancha — Baja, Gobernador &amp; Chaka.": "Camarón, pulpo y mahi-mahi a la plancha — Baja, Gobernador y Chaka.", "Birria with Consomé": "Birria con Consomé", "Slow-braised until it falls apart, served with its own rich broth to dip.": "Cocida a fuego lento hasta deshacerse, servida con su propio caldo para remojar.", "Seven-Flavor Margaritas": "Margaritas de Siete Sabores", "Fresh-squeezed, on the rocks or frozen — up to a 72oz tower for the table.": "Recién exprimidas, en las rocas o frozen — hasta una torre de 72 oz para la mesa.", "40+ Tequila Wall": "Pared de 40+ Tequilas", "Hornitos to Clase Azul Gold, Casa Dragones &amp; Don Julio Primavera.": "De Hornitos a Clase Azul Gold, Casa Dragones y Don Julio Primavera.", "Handmade Tortillas": "Tortillas Hechas a Mano", "Pressed in-house from scratch — corn for tacos, flour for burritos.": "Prensadas en casa desde cero — maíz para tacos, harina para burritos.", "Takeout &amp; Delivery": "Para Llevar y a Domicilio", "Dine in, takeout, or order on DoorDash &amp; Grubhub. Catering too.": "Come aquí, pide para llevar u ordena por DoorDash y Grubhub. También hay catering.", "Catering &amp; Events": "Catering y Eventos", "Private parties, fajita catering, plus trivia &amp; live-magic nights.": "Fiestas privadas, catering de fajitas, y noches de trivia y magia en vivo.", "Sunday Brunch": "Brunch Dominical", "Doors open at 9AM Sundays for a full Mexican brunch spread.": "Los domingos abrimos a las 9AM con un brunch mexicano completo.", "On Middle Rd": "En Middle Rd", "2526 Middle Rd, Bettendorf — in the heart of the Quad Cities.": "2526 Middle Rd, Bettendorf — en el corazón de las Quad Cities.", "Word of Mouth": "De Boca en Boca", "What guests say.": "Lo que dicen los comensales.", "★★★★☆ &nbsp;~4.3 on Google · 500+ reviews": "★★★★☆  ~4.3 en Google · 500+ reseñas", "Visit Us": "Visítanos", "Address": "Dirección", "Order &amp; Contact": "Pedidos y Contacto", "Order online": "Ordena en línea", "Hours": "Horario", "Sunday": "Domingo", "Mon &ndash; Thu": "Lun – Jue", "Fri &ndash; Sat": "Vie – Sáb", "Sunday brunch from 9AM": "Brunch dominical desde las 9AM", "Get Directions": "Cómo llegar", "Explore": "Explora", "Our Story": "Nuestra Historia", "Order &amp; Connect": "Ordena y Conecta", "&copy; 2026 El Centenario Mexican Cantina &amp; Seafood. All Rights Reserved.": "© 2026 El Centenario Mexican Cantina & Seafood. Todos los derechos reservados.", "Call": "Llamar", "Directions": "Cómo llegar", "Order": "Ordenar"};
+    var ATTR = {"El Centenario home": "Inicio de El Centenario", "Open menu": "Abrir menú", "Close menu": "Cerrar menú", "Menu": "Menú", "Primary": "Principal", "Mobile": "Móvil", "Scroll down": "Desplázate hacia abajo", "Menu sections": "Secciones del menú", "Previous": "Anterior", "Next": "Siguiente", "What we offer": "Lo que ofrecemos", "5 out of 5 stars": "5 de 5 estrellas", "Quick actions": "Acciones rápidas", "Map to El Centenario, 2526 Middle Rd, Bettendorf, IA": "Mapa a El Centenario, 2526 Middle Rd, Bettendorf, IA", "Bowls of slow-braised birria with rich consomé, onion and cilantro at El Centenario": "Tazones de birria cocida a fuego lento con consomé, cebolla y cilantro en El Centenario", "Quesabirria — crisp griddled tacos of slow-braised birria and melted mozzarella, served with consomé for dipping": "Quesabirria — tacos dorados a la plancha de birria cocida a fuego lento y mozzarella derretida, servidos con consomé para remojar", "Fresh-fruit margaritas in mango and pineapple, garnished with orange and a chamoy rim": "Margaritas de fruta fresca de mango y piña, adornadas con naranja y borde de chamoy", "A lineup of signature shots and flights along the El Centenario bar": "Una fila de shots de la casa y flights a lo largo de la barra de El Centenario", "A mozzarella-wrapped Cali burrito griddled crisp, served on a cast-iron skillet": "Un burrito Cali envuelto en mozzarella, dorado y crujiente, servido en un sartén de hierro fundido", "Quesabirria tacos with consomé for dipping": "Tacos de quesabirria con consomé para remojar", "Fresh-fruit margaritas lined up along the bar": "Margaritas de fruta fresca en fila sobre la barra", "Drinks ready at the El Centenario bar": "Bebidas listas en la barra de El Centenario", "A crispy mozzarella-wrapped burrito on cast iron": "Un burrito crujiente envuelto en mozzarella sobre hierro fundido", "A flight of signature shots": "Un flight de shots de la casa", "A server in a festive sombrero bringing a sparkler dessert and shots": "Un mesero con sombrero de fiesta llevando un postre con luces de bengala y shots", "Birria bowls with consomé, onion and cilantro": "Tazones de birria con consomé, cebolla y cilantro", "Sizzling fajitas prepped for catering": "Fajitas chisporroteando, listas para el catering"};
+    var HTML = {"0": "Cocina mexicana tradicional —<br /><em>pero con un toque diferente.</em>", "1": "Platillos que<br />valen el viaje.", "2": "<em class=\"m-tag\">v</em> opción vegetariana &nbsp;·&nbsp; Hay tacos veggie y opciones keto &nbsp;·&nbsp; Pregúntale a tu mesero", "3": "Limón fresco, Jose Cuervo y nuestra receta de la casa — <strong>fresa, frambuesa, mango, piña, tamarindo, picosita, durazno</strong>.", "4": "Toma asiento<br />en la cantina.", "5": "Auténtica cocina mexicana — con un toque diferente.<br />Cantina de mariscos y tequila en Bettendorf, Iowa."};
+    var KEY = "centenario_lang";
+    function dec(s){ try{ var e=document.createElement('textarea'); e.innerHTML=s; return e.value; }catch(_){ return String(s); } }
+    function norm(s){ return dec(String(s)).replace(/\s+/g,' ').trim(); }
+    var T={}, A={};
+    for(var k in TEXT){ if(TEXT.hasOwnProperty(k)){ var kk=norm(k); if(kk) T[kk]=TEXT[k]; } }
+    for(var k2 in ATTR){ if(ATTR.hasOwnProperty(k2)){ var na=norm(k2); if(na) A[na]=ATTR[k2]; } }
+    var lang='en';
+    try{
+      var up=new URLSearchParams(location.search).get('lang');
+      if(up==='es'||up==='en'){ lang=up; localStorage.setItem(KEY,up); }
+      else if(localStorage.getItem(KEY)==='es'){ lang='es'; }
+    }catch(_){ try{ if(localStorage.getItem(KEY)==='es') lang='es'; }catch(e){} }
+    var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1};
+    var tnodes=[], anodes=[], hnodes=[];
+    var seen=(window.WeakSet)?new WeakSet():null;
+    var seenH=(window.WeakSet)?new WeakSet():null;
+    function nkey(v){ return v.replace(/\s+/g,' ').trim(); }
+    function scan(root){
+      if(!root||root.nodeType!==1) return;
+      var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false), n;
+      while(n=w.nextNode()){
+        var v=n.nodeValue; if(!v) continue; var key=nkey(v); if(!key) continue;
+        var p=n.parentNode; if(!p||SKIP[p.nodeName]) continue;
+        if(!T.hasOwnProperty(key)) continue;
+        if(seen){ if(seen.has(n)) continue; seen.add(n); }
+        tnodes.push({node:n,en:v,key:key});
+      }
+      var names=['placeholder','aria-label','title','alt'];
+      var els=root.querySelectorAll('[placeholder],[aria-label],[title],[alt]');
+      for(var i=0;i<els.length;i++){ var el=els[i];
+        for(var a=0;a<names.length;a++){ var nm=names[a]; if(!el.hasAttribute(nm)) continue;
+          var val=el.getAttribute(nm); var vk=val?nkey(val):''; if(!vk||!A.hasOwnProperty(vk)) continue;
+          anodes.push({el:el,attr:nm,en:val,key:vk});
+        }
+      }
+      var hs=root.querySelectorAll('[data-i18n]');
+      for(var h=0;h<hs.length;h++){ var he=hs[h];
+        if(seenH){ if(seenH.has(he)) continue; seenH.add(he); }
+        var id=he.getAttribute('data-i18n');
+        if(HTML.hasOwnProperty(id)) hnodes.push({el:he,en:he.innerHTML,k:id});
+      }
+    }
+    function repl(orig,es){ var m=orig.match(/^(\s*)([\s\S]*?)(\s*)$/); return m[1]+es+m[3]; }
+    function apply(){
+      for(var i=0;i<tnodes.length;i++){ var o=tnodes[i];
+        o.node.nodeValue=(lang==='es'&&T[o.key]!=null)?repl(o.en,T[o.key]):o.en; }
+      for(var j=0;j<anodes.length;j++){ var e=anodes[j];
+        e.el.setAttribute(e.attr,(lang==='es'&&A[e.key]!=null)?A[e.key]:e.en); }
+      for(var g=0;g<hnodes.length;g++){ var hn=hnodes[g];
+        var want=(lang==='es'&&HTML[hn.k]!=null)?HTML[hn.k]:hn.en;
+        if(hn.el.innerHTML!==want) hn.el.innerHTML=want; }
+      try{ document.documentElement.setAttribute('lang',lang); }catch(_){}
+      var b=document.getElementById('langToggle');
+      if(b){ var ss=b.querySelectorAll('[data-l]'); for(var q=0;q<ss.length;q++){ ss[q].classList.toggle('on',ss[q].getAttribute('data-l')===lang); } }
+    }
+    function setLang(l){ lang=(l==='es')?'es':'en'; try{localStorage.setItem(KEY,lang);}catch(_){}; apply(); }
+    function init(){
+      scan(document.body); apply();
+      var btn=document.getElementById('langToggle');
+      if(btn){ btn.addEventListener('click',function(ev){
+        var el=ev.target; while(el&&el!==btn&&!(el.getAttribute&&el.getAttribute('data-l'))) el=el.parentNode;
+        var l=(el&&el.getAttribute)?el.getAttribute('data-l'):null;
+        setLang(l?l:(lang==='es'?'en':'es'));
+      }); }
+      if(window.MutationObserver){
+        var pending=false;
+        var mo=new MutationObserver(function(){ if(pending) return; pending=true;
+          setTimeout(function(){ pending=false; var b0=tnodes.length+anodes.length+hnodes.length; scan(document.body); if(tnodes.length+anodes.length+hnodes.length!==b0) apply(); },160); });
+        mo.observe(document.body,{childList:true,subtree:true});
+      } else { setTimeout(function(){ scan(document.body); apply(); },1200); setTimeout(function(){ scan(document.body); apply(); },3000); }
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  })();
+
+  </script>
 </body>
 </html>

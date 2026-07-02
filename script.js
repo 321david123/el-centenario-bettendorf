@@ -51,12 +51,14 @@
      2. Nav: solidify on scroll
   --------------------------------------------------------- */
   const nav = $("#nav");
-  const onScroll = () => {
-    if (window.scrollY > 60) nav.classList.add("is-solid");
-    else nav.classList.remove("is-solid");
-  };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  if (nav) {
+    const onScroll = () => {
+      if (window.scrollY > 60) nav.classList.add("is-solid");
+      else nav.classList.remove("is-solid");
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
   /* ---------------------------------------------------------
      3. Mobile overlay menu
@@ -66,15 +68,16 @@
   const overlayClose = $("#overlayClose");
 
   function openOverlay() {
+    if (!overlay) return;
     overlay.classList.add("is-open");
-    toggle.setAttribute("aria-expanded", "true");
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
     if (lenis) lenis.stop();
   }
   function closeOverlay() {
-    if (!overlay.classList.contains("is-open")) return;
+    if (!overlay || !overlay.classList.contains("is-open")) return;
     overlay.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
     if (lenis) lenis.start();
   }
@@ -217,21 +220,25 @@
      10. Swiper carousels
   --------------------------------------------------------- */
   if (typeof Swiper !== "undefined") {
-    new Swiper(".gallery__swiper", {
-      slidesPerView: "auto",
-      spaceBetween: 20,
-      grabCursor: true,
-      navigation: { nextEl: ".gallery__btn--next", prevEl: ".gallery__btn--prev" },
-      breakpoints: { 760: { spaceBetween: 28 } }
-    });
+    if ($(".gallery__swiper")) {
+      new Swiper(".gallery__swiper", {
+        slidesPerView: "auto",
+        spaceBetween: 20,
+        grabCursor: true,
+        navigation: { nextEl: ".gallery__btn--next", prevEl: ".gallery__btn--prev" },
+        breakpoints: { 760: { spaceBetween: 28 } }
+      });
+    }
 
-    new Swiper(".reviews__swiper", {
-      slidesPerView: 1,
-      loop: true,
-      autoplay: reduceMotion ? false : { delay: 5200, disableOnInteraction: false },
-      speed: 800,
-      pagination: { el: ".reviews__dots", clickable: true }
-    });
+    if ($(".reviews__swiper")) {
+      new Swiper(".reviews__swiper", {
+        slidesPerView: 1,
+        loop: true,
+        autoplay: reduceMotion ? false : { delay: 5200, disableOnInteraction: false },
+        speed: 800,
+        pagination: { el: ".reviews__dots", clickable: true }
+      });
+    }
   }
 
   /* ---------------------------------------------------------
